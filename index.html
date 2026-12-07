@@ -3,69 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#0b0f1a">
+<meta name="theme-color" content="#070b14">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.svg">
 <title>وضع السيارة</title>
-<style>
-:root{--bg:#0b0f1a;--card:#121a2b;--card2:#0f1626;--line:#1f2a44;--txt:#eef2ff;--mut:#8b97b5;--acc:#3b82f6;--ok:#22c55e;--warn:#f59e0b;--bad:#ef4444}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;height:100%;background:var(--bg);color:var(--txt);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;overflow:hidden}
-#app{display:grid;grid-template-rows:auto 1fr auto;height:100%}
-header{display:flex;align-items:center;gap:10px;padding:8px 14px;background:#0d1322;border-bottom:1px solid var(--line);flex-wrap:wrap}
-.clock{font-size:34px;font-weight:700;letter-spacing:1px}
-.dates{font-size:12px;color:var(--mut);line-height:1.5}
-.sp{flex:1}
-.chip{font-size:12px;padding:6px 10px;border-radius:99px;background:var(--card);border:1px solid var(--line);color:var(--mut);white-space:nowrap}
-.chip.ok{color:var(--ok);border-color:#14532d}.chip.sim{color:var(--warn);border-color:#78350f}
-main{overflow:auto;padding:12px;-webkit-overflow-scrolling:touch}
-.view{display:none;max-width:1200px;margin:auto}.view.on{display:block}
-.grid{display:grid;gap:12px}
-.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
-.g4{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px}
-.card h3{margin:0 0 10px;font-size:17px}
-.mut{color:var(--mut);font-size:13px}
-.gauge{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:10px 12px;position:relative;overflow:hidden}
-.gauge .l{font-size:12px;color:var(--mut)}
-.gauge .v{font-size:30px;font-weight:700;direction:ltr;text-align:right}
-.gauge .u{font-size:12px;color:var(--mut);margin-inline-start:4px}
-.gauge:after{content:"";position:absolute;bottom:0;right:0;left:0;height:3px;background:var(--acc)}
-.gauge.warn:after{background:var(--warn)}.gauge.bad:after{background:var(--bad)}
-.gauge.big .v{font-size:44px}
-button,.btn{font:inherit;color:var(--txt);background:#1a2540;border:1px solid var(--line);border-radius:12px;padding:10px 14px;cursor:pointer}
-button:active{transform:scale(.97)}
-.pri{background:var(--acc);border-color:var(--acc);font-weight:700}
-.dng{background:#3b1313;border-color:#7f1d1d;color:#fca5a5}
-input,select{font:inherit;color:var(--txt);background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;width:100%}
-.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.row>input{flex:1;min-width:120px}
-.item{display:flex;align-items:center;gap:10px;padding:10px;border-bottom:1px solid var(--line)}
-.item:last-child{border:0}
-.item .t{flex:1}.item .t b{display:block}
-.ico{font-size:22px}
-.pt{display:flex;justify-content:space-between;padding:14px;border-bottom:1px solid var(--line);font-size:19px}
-.pt.next{background:#10224a;border-radius:12px;color:#fff;font-weight:700}
-.pt span:last-child{direction:ltr}
-.badge{font-size:12px;padding:3px 8px;border-radius:99px;background:#1b2a4d}
-.badge.warn{background:#4a3306;color:#fcd34d}.badge.bad{background:#4c1111;color:#fca5a5}.badge.ok{background:#0d3b1e;color:#86efac}
-nav{display:flex;gap:4px;padding:6px;background:#0d1322;border-top:1px solid var(--line);overflow-x:auto}
-nav button{flex:1;min-width:64px;display:flex;flex-direction:column;align-items:center;gap:2px;background:transparent;border:0;color:var(--mut);font-size:12px;padding:6px 4px}
-nav button span{font-size:22px}
-nav button.on{color:#fff;background:#16213d;border-radius:12px}
-#alert{position:fixed;top:10px;left:50%;transform:translateX(-50%) translateY(-150%);transition:.3s;background:#b91c1c;border:1px solid #fca5a5;border-radius:16px;padding:12px 20px;z-index:50;min-width:280px;text-align:center;box-shadow:0 10px 40px #000a}
-#alert.on{transform:translateX(-50%) translateY(0)}
-#alert b{display:block;font-size:18px}
-#toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:#1e293b;padding:10px 18px;border-radius:99px;opacity:0;transition:.3s;z-index:60;pointer-events:none}
-#toast.on{opacity:1}
-label.s{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
-label.s input,label.s select{width:150px}
-label.s input[type=checkbox]{width:24px;height:24px}
-.music a{display:inline-block;text-decoration:none;color:var(--txt);background:#1a2540;border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:0 0 8px 8px}
-audio{width:100%;margin-top:8px}
-</style>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 <div id="app">
@@ -74,14 +17,59 @@ audio{width:100%;margin-top:8px}
   <div class="dates"><div id="gdate"></div><div id="hdate"></div></div>
   <div class="sp"></div>
   <div class="chip" id="nextp">الصلاة القادمة --</div>
-  <div class="chip" id="chip">غير متصل بالسيارة</div>
-  <button id="fs" title="ملء الشاشة">⛶</button>
+  <div class="chip" id="lastScan">آخر فحص: --</div>
+  <div class="chip" id="chip">غير متصل</div>
+  <button id="fs">⛶</button>
 </header>
+
+<nav>
+  <button data-v="home" class="on"><span>🏠</span>الرئيسية</button>
+  <button data-v="car"><span>🚗</span>السيارة</button>
+  <button data-v="prayer"><span>🕌</span>الصلاة</button>
+  <button data-v="music"><span>🎵</span>الموسيقى</button>
+  <button data-v="rem"><span>🔔</span>تذكيرات</button>
+  <button data-v="set"><span>⚙️</span>الإعدادات</button>
+</nav>
 
 <main>
 <!-- الرئيسية -->
 <section class="view on" id="v-home">
-  <div class="grid g2">
+  <div id="faultBar" class="faultbar" hidden></div>
+  <div id="connBar" class="connbar"><span id="connTxt">غير متصل بالسيارة</span><span class="row"><button class="pri" id="bSer2">🔌 اتصال (قطعة عادية)</button><button id="bConn2">اتصال BLE</button></span></div>
+  <div class="dash">
+    <div class="card spd">
+      <div class="limit" id="limit" title="حد السرعة"><span id="limV">120</span></div>
+      <svg viewBox="0 0 300 300">
+        <defs><linearGradient id="gr" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#22d3ee"/><stop offset=".6" stop-color="#3b82f6"/><stop offset="1" stop-color="#a855f7"/></linearGradient></defs>
+        <circle cx="150" cy="150" r="120" fill="none" stroke="#18233f" stroke-width="16" stroke-linecap="round" stroke-dasharray="565.5 754" transform="rotate(135 150 150)"/>
+        <circle id="spdArc" cx="150" cy="150" r="120" fill="none" stroke="url(#gr)" stroke-width="16" stroke-linecap="round" stroke-dasharray="0 754" transform="rotate(135 150 150)" style="transition:stroke-dasharray .4s"/>
+        <g id="ticks"></g>
+        <g id="needle" style="transform:rotate(135deg);transform-origin:150px 150px;transition:transform .4s"><line x1="150" y1="150" x2="262" y2="150" stroke="#ef4444" stroke-width="3" stroke-linecap="round"/></g>
+        <circle cx="150" cy="150" r="78" fill="#0b1224"/>
+        <text id="spdNum" x="150" y="172">--</text>
+        <text x="150" y="196" text-anchor="middle" fill="#7f8bab" font-size="15">كم/س</text>
+      </svg>
+      <div class="trip">
+        <div><b id="tKm">0.0</b><span>كم الرحلة</span></div>
+        <div><b id="tTime">0:00</b><span>مدة القيادة</span></div>
+        <div><b id="tAvg">0</b><span>متوسط كم/س</span></div>
+        <div><b id="tMax">0</b><span>أعلى سرعة</span></div>
+      </div>
+      <button id="tReset" style="margin-top:8px;font-size:12px;padding:6px 12px">إعادة تصفير الرحلة</button>
+    </div>
+
+    <div class="card">
+      <h3 id="carName">🚗 سيارتي</h3>
+      <div class="tile" data-g="rpm" data-bar="0,7000"><div class="l">دورات المحرك</div><div class="v"><span data-k="rpm">--</span><span class="u">rpm</span></div><div class="bar"><i></i></div></div>
+      <div class="t2">
+        <div class="tile" data-g="temp" data-bar="60,120"><div class="l">حرارة المحرك</div><div class="v"><span data-k="temp">--</span><span class="u">°م</span></div><div class="bar"><i></i></div></div>
+        <div class="tile" data-g="volt" data-bar="10,15"><div class="l">البطارية</div><div class="v"><span data-k="volt">--</span><span class="u">فولت</span></div><div class="bar"><i></i></div></div>
+        <div class="tile" data-g="fuel" data-bar="0,100"><div class="l">الوقود</div><div class="v"><span data-k="fuel">--</span><span class="u">%</span></div><div class="bar"><i></i></div></div>
+        <div class="tile" data-g="oil" data-bar="60,140"><div class="l">حرارة الزيت</div><div class="v"><span data-k="oil">--</span><span class="u">°م</span></div><div class="bar"><i></i></div></div>
+      </div>
+      <div class="mut" id="gpsNote" style="margin-top:8px"></div>
+    </div>
+
     <div class="card">
       <h3>📍 إلى أين؟</h3>
       <div class="row"><input id="q" placeholder="ابحث في خرائط Google"><button class="pri" id="qgo">بحث</button></div>
@@ -89,51 +77,22 @@ audio{width:100%;margin-top:8px}
       <button id="addDest" style="margin-top:8px;width:100%">➕ إضافة وجهة</button>
       <div id="remHome" style="margin-top:10px"></div>
     </div>
-    <div class="card">
-      <h3 id="carName">🚗 سيارتي</h3>
-      <div class="grid g4">
-        <div class="gauge big" data-g="speed"><div class="l">السرعة</div><div class="v"><span data-k="speed">--</span><span class="u">كم/س</span></div></div>
-        <div class="gauge big" data-g="rpm"><div class="l">الدورات</div><div class="v"><span data-k="rpm">--</span><span class="u">rpm</span></div></div>
-        <div class="gauge" data-g="temp"><div class="l">حرارة المحرك</div><div class="v"><span data-k="temp">--</span><span class="u">°م</span></div></div>
-        <div class="gauge" data-g="volt"><div class="l">البطارية</div><div class="v"><span data-k="volt">--</span><span class="u">فولت</span></div></div>
-        <div class="gauge" data-g="fuel"><div class="l">الوقود</div><div class="v"><span data-k="fuel">--</span><span class="u">%</span></div></div>
-      </div>
-      <div class="mut" style="margin-top:8px" id="gpsNote"></div>
-    </div>
-    <div class="card music">
-      <h3>🎵 الموسيقى</h3>
-      <div class="mut" style="margin-bottom:8px">افتح تطبيق الموسيقى المفضل، أو شغّل ملفات من الجهاز:</div>
-      <a href="https://open.spotify.com" target="_blank">Spotify</a>
-      <a href="https://music.youtube.com" target="_blank">YouTube Music</a>
-      <a href="https://play.anghami.com" target="_blank">Anghami</a>
-      <a href="https://www.youtube.com" target="_blank">YouTube</a>
-      <input type="file" id="mf" accept="audio/*" multiple>
-      <audio id="au" controls></audio>
-    </div>
   </div>
 </section>
 
-<!-- حالة السيارة -->
+<!-- السيارة -->
 <section class="view" id="v-car">
   <div class="card" style="margin-bottom:12px">
     <h3>🔌 الاتصال بقطعة OBD</h3>
-    <div class="row">
-      <button class="pri" id="bConn">اتصال بالبلوتوث</button>
-      <button id="bDisc">قطع الاتصال</button>
-      <button id="bSim">وضع تجريبي</button>
-      <button id="bTest">اختبار تنبيه</button>
-    </div>
-    <div class="mut" style="margin-top:8px">يلزم قطعة ELM327 بلوتوث من نوع BLE (4.0)، وتشغيل السيارة، ومتصفح كروم على أندرويد.</div>
+    <div class="row"><button class="pri" id="bSer">اتصال (قطعة عادية / كلاسيك)</button><button id="bConn">اتصال BLE</button><button id="bDisc">قطع الاتصال</button><button id="bSim">وضع تجريبي</button><button id="bTest">اختبار تنبيه</button></div>
+    <div class="mut" style="margin-top:8px">الاتصال التلقائي: بعد أول اتصال يحاول التطبيق يتصل لحاله كل ما تشغّل السيارة. يلزم قطعة ELM327 من نوع BLE.</div>
     <div class="mut" id="connLog"></div>
   </div>
-  <div class="card" style="margin-bottom:12px">
-    <h3>📊 القراءات المباشرة</h3>
-    <div class="grid g4" id="live"></div>
-  </div>
+  <div class="card" style="margin-bottom:12px"><h3>📊 القراءات المباشرة</h3><div class="grid g4" id="live"></div></div>
   <div class="card">
     <h3>⚠️ الأعطال <span class="badge" id="milB">--</span></h3>
-    <div class="row" style="margin-bottom:8px"><button class="pri" id="bScan">افحص الآن</button><button class="dng" id="bClear">مسح الرموز</button></div>
-    <div id="dtcs" class="mut">لا توجد بيانات بعد. اتصل بالسيارة ثم اضغط افحص.</div>
+    <div class="row" style="margin-bottom:8px"><button class="pri" id="bScan">فحص شامل الآن</button><button class="dng" id="bClear">مسح الرموز</button></div>
+    <div id="dtcs" class="mut">لا توجد بيانات بعد. الفحص الشامل يتم تلقائياً عند الاتصال وكل عدة ساعات.</div>
   </div>
 </section>
 
@@ -141,8 +100,7 @@ audio{width:100%;margin-top:8px}
 <section class="view" id="v-prayer">
   <div class="grid g2">
     <div class="card"><h3>🕌 مواقيت الصلاة</h3><div id="plist"></div></div>
-    <div class="card">
-      <h3>الموقع والطريقة</h3>
+    <div class="card"><h3>الموقع والطريقة</h3>
       <div class="row"><button id="bLoc">📍 تحديد موقعي تلقائياً</button></div>
       <div class="mut" id="locTxt" style="margin:8px 0"></div>
       <label class="s">طريقة الحساب<select id="method"></select></label>
@@ -151,244 +109,39 @@ audio{width:100%;margin-top:8px}
   </div>
 </section>
 
+<!-- الموسيقى -->
+<section class="view" id="v-music">
+  <div class="card music"><h3>🎵 الموسيقى</h3>
+    <div class="mut" style="margin-bottom:8px">افتح تطبيق الموسيقى، أو شغّل ملفات من الجهاز:</div>
+    <a href="https://open.spotify.com" target="_blank">Spotify</a><a href="https://music.youtube.com" target="_blank">YouTube Music</a><a href="https://play.anghami.com" target="_blank">Anghami</a><a href="https://www.youtube.com" target="_blank">YouTube</a>
+    <input type="file" id="mf" accept="audio/*" multiple><audio id="au" controls></audio>
+  </div>
+</section>
+
 <!-- التذكيرات -->
 <section class="view" id="v-rem">
-  <div class="card">
-    <h3>🔔 تذكيرات السيارة</h3>
+  <div class="card"><h3>🔔 تذكيرات السيارة</h3>
     <div class="row">
       <select id="rname" style="flex:1;min-width:140px"><option>الاستمارة</option><option>التأمين</option><option>الفحص الدوري</option><option>تغيير الزيت</option><option>الإطارات</option><option>أخرى</option></select>
-      <input type="date" id="rdate" style="flex:1;min-width:140px">
-      <button class="pri" id="rAdd">إضافة</button>
-    </div>
-    <div id="rlist" style="margin-top:8px"></div>
+      <input type="date" id="rdate" style="flex:1;min-width:140px"><button class="pri" id="rAdd">إضافة</button>
+    </div><div id="rlist" style="margin-top:8px"></div>
   </div>
 </section>
 
 <!-- الإعدادات -->
-<section class="view" id="v-set">
-  <div class="card"><h3>⚙️ الإعدادات</h3><div id="sform"></div>
-    <div class="mut" style="margin-top:8px">التعديل مقفل أثناء القيادة (السرعة أكثر من 5 كم/س) إذا فعّلت خيار الأمان.</div>
-  </div>
-</section>
+<section class="view" id="v-set"><div class="card"><h3>⚙️ الإعدادات</h3><div id="sform"></div>
+  <div class="mut" style="margin-top:8px">التعديل مقفل أثناء القيادة (أكثر من 5 كم/س) إذا فعّلت خيار الأمان.</div></div></section>
 </main>
-
-<nav>
-  <button data-v="home" class="on"><span>🏠</span>الرئيسية</button>
-  <button data-v="car"><span>🚗</span>حالة السيارة</button>
-  <button data-v="prayer"><span>🕌</span>الصلاة</button>
-  <button data-v="rem"><span>🔔</span>تذكيرات</button>
-  <button data-v="set"><span>⚙️</span>الإعدادات</button>
-</nav>
 </div>
+
 <div id="alert"><b id="aT"></b><span id="aS"></span></div>
 <div id="toast"></div>
+<div id="fault" hidden><div class="box"><h2>⚠️ تنبيه: يوجد عطل في السيارة</h2><div id="faultList"></div>
+  <div class="row" style="margin-top:14px"><button class="pri" id="fOk">تم</button><button id="fSpeak">🔊 إعادة الصوت</button></div>
+  <div class="mut" style="margin-top:8px">أنصح بفحص السيارة عند فني. لا تمسح الرموز قبل معرفة السبب.</div></div></div>
 
-<script>
-const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
-const LS={get(k,f){try{const v=localStorage.getItem('cm_'+k);return v?JSON.parse(v):f}catch(e){return f}},set(k,v){try{localStorage.setItem('cm_'+k,JSON.stringify(v))}catch(e){}}};
-let S=Object.assign({car:'تويوتا كامري 2025',speedLimit:120,tempMax:105,voltMin:11.8,fuelMin:12,oilMax:130,voice:1,method:'uae',lat:25.2048,lng:55.2708,lock:1},LS.get('s',{}));
-const save=()=>LS.set('s',S);
-const d={speed:null,rpm:null,temp:null,volt:null,fuel:null,oil:null,intake:null,throttle:null,load:null,ambient:null,dist:null,runtime:null};
-let mode='none'; // none | obd | sim
-let gpsSpeed=null;
-
-function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2500)}
-function locked(){if(S.lock&&(d.speed||gpsSpeed||0)>5){toast('🔒 مقفل أثناء القيادة');return true}return false}
-
-/* ---------- صوت وتنبيهات ---------- */
-let AC;function beep(n=3){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();let t=AC.currentTime;for(let i=0;i<n;i++){const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=880;o.connect(g);g.connect(AC.destination);g.gain.setValueAtTime(.3,t);o.start(t);o.stop(t+.25);t+=.4}}catch(e){}}
-function speak(t){if(!S.voice)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='ar-SA';speechSynthesis.speak(u)}catch(e){}}
-const cool={};
-function fire(key,title,sub,speakIt=true,ms=45000,color){const n=Date.now();if(cool[key]&&n-cool[key]<ms)return;cool[key]=n;
-  $('#aT').textContent=title;$('#aS').textContent=sub||'';const a=$('#alert');a.style.background=color||'#b91c1c';a.classList.add('on');beep();if(speakIt)speak(title);
-  clearTimeout(fire.t);fire.t=setTimeout(()=>a.classList.remove('on'),9000)}
-$('#alert').onclick=()=>$('#alert').classList.remove('on');
-
-function checkAlerts(){
-  if(d.temp!=null&&d.temp>S.tempMax)fire('temp','حرارة المحرك مرتفعة جداً',`${d.temp} درجة. توقف في مكان آمن وأطفئ المحرك`);
-  if(d.oil!=null&&d.oil>S.oilMax)fire('oil','حرارة الزيت مرتفعة',`${d.oil} درجة`);
-  if(d.volt!=null&&d.volt<S.voltMin&&d.volt>0)fire('volt','البطارية ضعيفة',`${d.volt.toFixed(1)} فولت`);
-  if(d.fuel!=null&&d.fuel<S.fuelMin)fire('fuel','الوقود قارب على النفاد',`المتبقي ${Math.round(d.fuel)}%`,true,300000,'#b45309');
-  const sp=d.speed??gpsSpeed;if(sp!=null&&sp>S.speedLimit)fire('spd','تجاوزت السرعة المحددة',`${Math.round(sp)} كم/س`,true,30000,'#b45309');
-}
-
-/* ---------- عرض القراءات ---------- */
-const LIVE=[['speed','السرعة','كم/س'],['rpm','دورات المحرك','rpm'],['temp','حرارة المحرك','°م'],['volt','جهد البطارية','فولت'],['fuel','الوقود','%'],['oil','حرارة الزيت','°م'],['intake','حرارة الهواء الداخل','°م'],['throttle','الخانق','%'],['load','حمل المحرك','%'],['ambient','حرارة الجو','°م'],['dist','المسافة منذ مسح الأعطال','كم'],['runtime','منذ تشغيل المحرك','دقيقة']];
-$('#live').innerHTML=LIVE.map(([k,l,u])=>`<div class="gauge" data-g="${k}"><div class="l">${l}</div><div class="v"><span data-k="${k}">--</span><span class="u">${u}</span></div></div>`).join('');
-function render(){
-  const sp=d.speed??gpsSpeed;
-  for(const k in d){let v=k==='speed'?sp:d[k];const t=v==null?'--':(k==='volt'?v.toFixed(1):Math.round(v));$$(`[data-k="${k}"]`).forEach(e=>e.textContent=t);
-    $$(`[data-g="${k}"]`).forEach(g=>{g.classList.remove('warn','bad');if(v==null)return;
-      if(k==='temp'&&v>S.tempMax)g.classList.add('bad');else if(k==='temp'&&v>S.tempMax-10)g.classList.add('warn');
-      if(k==='volt'&&v<S.voltMin)g.classList.add('bad');
-      if(k==='fuel'&&v<S.fuelMin)g.classList.add('bad');
-      if(k==='oil'&&v>S.oilMax)g.classList.add('bad');
-      if(k==='speed'&&v>S.speedLimit)g.classList.add('bad')})}
-  const c=$('#chip');c.className='chip'+(mode==='obd'?' ok':mode==='sim'?' sim':'');
-  c.textContent=mode==='obd'?'متصل بالسيارة':mode==='sim'?'وضع تجريبي':'غير متصل بالسيارة';
-  $('#gpsNote').textContent=(d.speed==null&&gpsSpeed!=null)?'السرعة من GPS الجهاز (بدون OBD)':'';
-}
-
-/* ---------- OBD عبر Web Bluetooth ---------- */
-const SERVICES=[0xfff0,0xffe0,0x18f0,0xfff1,0xffe1,'e7810a71-73ae-499d-8c15-faa9aef0c3f2','0000fff0-0000-1000-8000-00805f9b34fb','0000ffe0-0000-1000-8000-00805f9b34fb','49535343-fe7d-4ae5-8fa9-9fafd205e455'];
-let dev,server,wch,nch,buf='',pending=null,run=false,loopN=0,dtcT=0;
-const PIDS={'0C':['rpm',b=>(b[0]*256+b[1])/4],'0D':['speed',b=>b[0]],'05':['temp',b=>b[0]-40],'42':['volt',b=>(b[0]*256+b[1])/1000],'2F':['fuel',b=>b[0]*100/255],'5C':['oil',b=>b[0]-40],'0F':['intake',b=>b[0]-40],'11':['throttle',b=>b[0]*100/255],'04':['load',b=>b[0]*100/255],'46':['ambient',b=>b[0]-40],'31':['dist',b=>b[0]*256+b[1]],'1F':['runtime',b=>(b[0]*256+b[1])/60]};
-const FAST=['0C','0D','05','42'],SLOW=['2F','5C','0F','11','04','46','31','1F'];
-const log=t=>$('#connLog').textContent=t;
-const dec=new TextDecoder(),enc=new TextEncoder();
-function onData(e){buf+=dec.decode(e.target.value);if(buf.includes('>')&&pending){clearTimeout(pending.t);const p=pending;pending=null;p.res(buf)}}
-function send(cmd,to=3500){return new Promise(res=>{buf='';pending={res,t:setTimeout(()=>{pending=null;res(buf)},to)};const data=enc.encode(cmd+'\r');
-  const p=wch.properties.writeWithoutResponse?wch.writeValueWithoutResponse(data):wch.writeValue(data);p.catch(()=>{})})}
-function bytesOf(resp,pid){const c=resp.replace(/[\r\n>\s]/g,'').toUpperCase();const i=c.indexOf('41'+pid);if(i<0)return null;const h=c.slice(i+4).match(/../g);return h?h.map(x=>parseInt(x,16)):null}
-async function connectOBD(){
-  if(!navigator.bluetooth){toast('المتصفح لا يدعم البلوتوث. استخدم كروم على أندرويد');return}
-  try{
-    stopSim();log('جاري البحث عن الجهاز...');
-    dev=await navigator.bluetooth.requestDevice({acceptAllDevices:true,optionalServices:SERVICES});
-    dev.addEventListener('gattserverdisconnected',onDisc);
-    log('جاري الاتصال...');server=await dev.gatt.connect();
-    const svcs=await server.getPrimaryServices();nch=wch=null;
-    for(const s of svcs){let n=null,w=null;const cs=await s.getCharacteristics();
-      for(const c of cs){if(!n&&(c.properties.notify||c.properties.indicate))n=c;if(!w&&(c.properties.write||c.properties.writeWithoutResponse))w=c}
-      if(n&&w){nch=n;wch=w;break}}
-    if(!nch||!wch)throw new Error('لم أجد قناة OBD مناسبة. غالباً القطعة بلوتوث كلاسيك وليست BLE');
-    await nch.startNotifications();nch.addEventListener('characteristicvaluechanged',onData);
-    log('تهيئة القطعة...');
-    for(const c of ['ATZ','ATE0','ATL0','ATS0','ATH0','ATSP0'])await send(c,c==='ATZ'?5000:2500);
-    const t=await send('0100',8000);
-    if(!/41\s?00/.test(t.replace(/\s/g,'').replace(/(41)(00)/,'41 00'))&&!t.replace(/\s/g,'').includes('4100'))log('تحذير: لم تستجب السيارة بعد. شغّل المحرك.');
-    mode='obd';run=true;log('تم الاتصال بـ '+(dev.name||'القطعة'));toast('✅ تم الاتصال');render();pollLoop();
-  }catch(e){log('فشل الاتصال: '+(e.message||e));mode='none';render()}
-}
-function onDisc(){run=false;mode='none';log('انقطع الاتصال');render();fire('disc','انقطع الاتصال بالسيارة','',false,10000,'#b45309')}
-function disconnectOBD(){run=false;try{dev&&dev.gatt.connected&&dev.gatt.disconnect()}catch(e){}stopSim();mode='none';render()}
-async function pollLoop(){
-  while(run&&mode==='obd'){
-    const list=loopN%5===0?FAST.concat(SLOW):FAST;loopN++;
-    for(const pid of list){if(!run)break;const r=await send('01'+pid,2500);const b=bytesOf(r,pid);if(b){const [k,f]=PIDS[pid];d[k]=f(b)}}
-    render();checkAlerts();
-    if(Date.now()-dtcT>30000){dtcT=Date.now();await scanDTC(true)}
-    await new Promise(r=>setTimeout(r,100));
-  }
-}
-
-/* ---------- رموز الأعطال ---------- */
-const DTC={P0300:'فشل إشعال عشوائي في الأسطوانات',P0301:'فشل إشعال في الأسطوانة 1',P0302:'فشل إشعال في الأسطوانة 2',P0303:'فشل إشعال في الأسطوانة 3',P0304:'فشل إشعال في الأسطوانة 4',P0420:'كفاءة الكتاليزر (محول العادم) أقل من المطلوب',P0171:'خليط الهواء والوقود فقير',P0172:'خليط الهواء والوقود غني',P0113:'حساس حرارة الهواء الداخل: إشارة عالية',P0128:'حرارة سائل التبريد أقل من المطلوب (ثرموستات)',P0440:'عطل في نظام تبخر الوقود (EVAP)',P0442:'تسريب صغير في نظام EVAP (افحص غطاء خزان الوقود)',P0455:'تسريب كبير في نظام EVAP (افحص غطاء الوقود)',P0101:'حساس تدفق الهواء MAF خارج النطاق',P0335:'حساس عمود الكرنك',P0011:'توقيت عمود الكامات متقدم',P0016:'عدم توافق عمود الكرنك مع الكامات',P0505:'نظام التحكم بالسرعة الخاملة',P0562:'جهد النظام منخفض',P0563:'جهد النظام مرتفع',P0700:'عطل في نظام ناقل الحركة',P0125:'حرارة المحرك لا تصل للمطلوب بسرعة كافية',P0133:'حساس الأكسجين بطيء الاستجابة',P0141:'عطل في سخان حساس الأكسجين'};
-function dtcText(c){if(DTC[c])return DTC[c];const m={P0:'عطل عام في المحرك أو ناقل الحركة',P1:'عطل خاص بالشركة المصنّعة',P2:'عطل في المحرك أو ناقل الحركة',P3:'عطل في المحرك أو ناقل الحركة',B:'عطل في الجسم',C:'عطل في الهيكل',U:'عطل في اتصال الوحدات'};return (m[c.slice(0,2)]||m[c[0]]||'عطل غير معروف')+'. ابحث عن الرمز أو اسأل الفني'}
-function decodeDTC(h){const v=parseInt(h,16);return 'PCBU'[v>>14]+((v>>12)&3)+(v&0xfff).toString(16).toUpperCase().padStart(3,'0')}
-async function scanDTC(silent){
-  if(mode==='sim'){showDTC(['P0420'],true);return}
-  if(mode!=='obd'){if(!silent)toast('اتصل بالسيارة أولاً');return}
-  const m=await send('0101',3000);const b=bytesOf(m,'01');const mil=b?!!(b[0]&0x80):null;
-  const r=await send('03',4000);
-  let lines=r.split(/[\r\n]+/).map(l=>l.trim()).filter(l=>l&&l!=='>'&&!/^[0-9A-F]{3}$/i.test(l)&&!/SEARCHING|NO DATA|UNABLE/i.test(l)).map(l=>l.replace(/^[0-9A-F]:/i,'').replace(/>/g,''));
-  let c=lines.join('').replace(/\s/g,'').toUpperCase();const i=c.indexOf('43');let codes=[];
-  if(i>=0){let h=c.slice(i+2);if(h.length%4===2)h=h.slice(2);for(let j=0;j+4<=h.length;j+=4){const x=h.slice(j,j+4);if(x!=='0000')codes.push(decodeDTC(x))}}
-  showDTC(codes,mil)
-}
-function showDTC(codes,mil){
-  const mb=$('#milB');mb.textContent=mil?'لمبة فحص المحرك: مضاءة':'لمبة فحص المحرك: مطفأة';mb.className='badge '+(mil?'bad':'ok');
-  $('#dtcs').innerHTML=codes.length?codes.map(c=>`<div class="item"><span class="badge bad">${c}</span><div class="t">${dtcText(c)}</div></div>`).join(''):'<div class="badge ok">✅ لا توجد أعطال مسجلة</div>';
-  if(codes.length)fire('dtc','يوجد عطل في السيارة',codes.join('، '),true,120000,'#b45309')
-}
-$('#bScan').onclick=()=>scanDTC(false);
-$('#bClear').onclick=async()=>{if(locked())return;if(!confirm('مسح رموز الأعطال؟ ستنطفئ اللمبة وقد ترجع إذا العطل موجود.'))return;
-  if(mode==='obd'){await send('04',4000);await scanDTC(true);toast('تم المسح')}else if(mode==='sim'){showDTC([],false);toast('تم المسح (تجريبي)')}else toast('اتصل بالسيارة أولاً')};
-
-/* ---------- الوضع التجريبي ---------- */
-let simT=null,simV=0;
-function startSim(){disconnectOBD();mode='sim';simV=0;let t=0;
-  Object.assign(d,{speed:0,rpm:800,temp:82,volt:14.1,fuel:64,oil:96,intake:31,throttle:18,load:34,ambient:34,dist:18240,runtime:0});
-  simT=setInterval(()=>{t++;simV=Math.max(0,Math.min(150,simV+(Math.random()-.45)*8));d.speed=simV;d.rpm=800+simV*28+Math.random()*100;d.temp=Math.min(112,82+t*.08);d.volt=14.1+(Math.random()-.5)*.2;d.fuel=Math.max(5,d.fuel-.01);d.oil=Math.min(120,96+t*.05);d.throttle=15+simV/4;d.load=30+simV/3;d.runtime=t/60;render();checkAlerts()},1000);render()}
-function stopSim(){clearInterval(simT);simT=null;if(mode==='sim')mode='none'}
-$('#bConn').onclick=connectOBD;$('#bDisc').onclick=disconnectOBD;$('#bSim').onclick=startSim;
-$('#bTest').onclick=()=>{delete cool.temp;fire('temp','حرارة المحرك مرتفعة جداً','112 درجة. توقف في مكان آمن')};
-
-/* ---------- GPS ---------- */
-function startGPS(){if(!navigator.geolocation)return;navigator.geolocation.watchPosition(p=>{gpsSpeed=p.coords.speed!=null?p.coords.speed*3.6:null;render()},()=>{},{enableHighAccuracy:true,maximumAge:2000})}
-
-/* ---------- الصلاة ---------- */
-const METHODS={uae:['الإمارات (18.2° / 18.2°)',18.2,18.2],umm:['أم القرى (18.5° / 90 دقيقة)',18.5,'90'],mwl:['رابطة العالم الإسلامي (18° / 17°)',18,17],egypt:['الهيئة المصرية (19.5° / 17.5°)',19.5,17.5],kuwait:['الكويت (18° / 17.5°)',18,17.5]};
-const PN={fajr:'الفجر',sunrise:'الشروق',dhuhr:'الظهر',asr:'العصر',maghrib:'المغرب',isha:'العشاء'};
-function prayerTimes(date){
-  const [,fa,ia]=METHODS[S.method]||METHODS.uae,R=Math.PI/180,G=180/Math.PI,lat=S.lat,lng=S.lng;
-  const y=date.getFullYear(),m=date.getMonth(),dd=date.getDate();
-  const jd=Date.UTC(y,m,dd,12)/86400000+2440587.5,D=jd-2451545.0;
-  const g=(357.529+.98560028*D)%360,q=(280.459+.98564736*D)%360;
-  const L=(q+1.915*Math.sin(g*R)+.02*Math.sin(2*g*R))%360,e=23.439-3.6e-7*D;
-  let RA=Math.atan2(Math.cos(e*R)*Math.sin(L*R),Math.cos(L*R))*G/15;RA=((RA%24)+24)%24;
-  const dec=Math.asin(Math.sin(e*R)*Math.sin(L*R))*G;
-  let eq=q/15-RA;eq=(((eq+12)%24)+24)%24-12;
-  const tz=-date.getTimezoneOffset()/60,noon=12+tz-lng/15-eq;
-  const T=a=>{const c=(-Math.sin(a*R)-Math.sin(dec*R)*Math.sin(lat*R))/(Math.cos(dec*R)*Math.cos(lat*R));return(c>1||c<-1)?NaN:Math.acos(c)*G/15};
-  const asrA=-Math.atan(1/(1+Math.tan(Math.abs(lat-dec)*R)))*G;
-  const mag=noon+T(.833);
-  const h={fajr:noon-T(fa),sunrise:noon-T(.833),dhuhr:noon+1/60,asr:noon+T(asrA),maghrib:mag,isha:ia==='90'?mag+1.5:noon+T(ia)};
-  const base=new Date(y,m,dd).getTime(),o={};for(const k in h)o[k]=new Date(base+Math.round(h[k]*60)*60000);return o}
-const f2=n=>String(n).padStart(2,'0'),hm=t=>f2(t.getHours())+':'+f2(t.getMinutes());
-function nextPrayer(){const now=new Date(),t=prayerTimes(now);for(const k of['fajr','dhuhr','asr','maghrib','isha'])if(t[k]>now)return[k,t[k]];const tm=prayerTimes(new Date(now.getTime()+864e5));return['fajr',tm.fajr]}
-function renderPrayer(){const t=prayerTimes(new Date()),[nk]=nextPrayer();
-  $('#plist').innerHTML=Object.keys(PN).map(k=>`<div class="pt ${k===nk?'next':''}"><span>${PN[k]}</span><span>${hm(t[k])}</span></div>`).join('');
-  $('#locTxt').textContent=`الموقع: ${(+S.lat).toFixed(3)}, ${(+S.lng).toFixed(3)}`}
-$('#method').innerHTML=Object.entries(METHODS).map(([k,v])=>`<option value="${k}">${v[0]}</option>`).join('');
-$('#method').value=S.method;$('#method').onchange=e=>{S.method=e.target.value;save();renderPrayer()};
-$('#bLoc').onclick=()=>{if(!navigator.geolocation)return toast('الموقع غير مدعوم');navigator.geolocation.getCurrentPosition(p=>{S.lat=p.coords.latitude;S.lng=p.coords.longitude;save();renderPrayer();toast('تم تحديد الموقع')},()=>toast('تعذر تحديد الموقع، فعّل الإذن'),{enableHighAccuracy:true,timeout:15000})};
-const fired=new Set();
-function prayerTick(){const now=new Date(),t=prayerTimes(now),[nk,nt]=nextPrayer();
-  const diff=Math.max(0,nt-now),h=Math.floor(diff/36e5),m=Math.floor(diff%36e5/6e4);
-  $('#nextp').textContent=`${PN[nk]} ${hm(nt)} · بعد ${h?h+'س ':''}${m}د`;
-  for(const k of['fajr','dhuhr','asr','maghrib','isha']){const key=now.toDateString()+k;if(now>=t[k]&&now-t[k]<60000&&!fired.has(key)){fired.add(key);fire('p'+k,`حان الآن موعد صلاة ${PN[k]}`,'',true,1000,'#0f766e')}}}
-
-/* ---------- الوجهات ---------- */
-let dests=LS.get('dests',[{n:'البيت',q:''},{n:'العمل',q:''}]);
-const enc2=encodeURIComponent;
-function renderDests(){$('#dests').innerHTML=dests.map((x,i)=>`<div class="item"><span class="ico">${i===0?'🏠':i===1?'🏢':'📍'}</span><div class="t"><b>${x.n}</b><span class="mut">${x.q||'اضغط تعديل لتحديد العنوان'}</span></div>
-  ${x.q?`<button onclick="go('g',${i})">🗺️</button><button onclick="go('w',${i})">🚙</button>`:''}<button onclick="editDest(${i})">✏️</button>${i>1?`<button onclick="delDest(${i})">✕</button>`:''}</div>`).join('')}
-window.go=(t,i)=>{const q=enc2(dests[i].q);window.open(t==='g'?`https://www.google.com/maps/dir/?api=1&destination=${q}&travelmode=driving`:`https://waze.com/ul?q=${q}&navigate=yes`,'_blank')};
-window.editDest=i=>{if(locked())return;const q=prompt('اكتب العنوان أو اسم المكان لـ '+dests[i].n,dests[i].q||'');if(q!==null){dests[i].q=q.trim();LS.set('dests',dests);renderDests()}};
-window.delDest=i=>{if(locked())return;dests.splice(i,1);LS.set('dests',dests);renderDests()};
-$('#addDest').onclick=()=>{if(locked())return;const n=prompt('اسم الوجهة؟');if(!n)return;const q=prompt('العنوان أو اسم المكان؟');if(!q)return;dests.push({n,q});LS.set('dests',dests);renderDests()};
-$('#qgo').onclick=()=>{const v=$('#q').value.trim();if(v)window.open('https://www.google.com/maps/search/?api=1&query='+enc2(v),'_blank')};
-$('#q').onkeydown=e=>{if(e.key==='Enter')$('#qgo').click()};
-
-/* ---------- التذكيرات ---------- */
-let rems=LS.get('rems',[]);
-function renderRems(){const today=new Date();today.setHours(0,0,0,0);
-  const arr=rems.map((r,i)=>({...r,i,days:Math.ceil((new Date(r.date)-today)/864e5)})).sort((a,b)=>a.days-b.days);
-  const cls=x=>x.days<0?'bad':x.days<=30?'warn':'ok',txt=x=>x.days<0?`منتهي منذ ${-x.days} يوم`:x.days===0?'اليوم':`باقي ${x.days} يوم`;
-  $('#rlist').innerHTML=arr.length?arr.map(x=>`<div class="item"><div class="t"><b>${x.name}</b><span class="mut">${x.date}</span></div><span class="badge ${cls(x)}">${txt(x)}</span><button onclick="delRem(${x.i})">✕</button></div>`).join(''):'<div class="mut">لا توجد تذكيرات.</div>';
-  const soon=arr.filter(x=>x.days<=30);
-  $('#remHome').innerHTML=soon.map(x=>`<div class="item"><span class="ico">🔔</span><div class="t"><b>${x.name}</b></div><span class="badge ${cls(x)}">${txt(x)}</span></div>`).join('');
-  soon.filter(x=>x.days<=7).forEach(x=>fire('r'+x.i,`تذكير: ${x.name}`,txt(x),true,6*36e5,'#b45309'))}
-window.delRem=i=>{if(locked())return;rems.splice(i,1);LS.set('rems',rems);renderRems()};
-$('#rAdd').onclick=()=>{if(locked())return;const date=$('#rdate').value;if(!date)return toast('اختر التاريخ');let name=$('#rname').value;if(name==='أخرى')name=prompt('اسم التذكير؟')||'تذكير';rems.push({name,date});LS.set('rems',rems);renderRems()};
-
-/* ---------- الإعدادات ---------- */
-const FORM=[['car','اسم السيارة','text'],['speedLimit','حد السرعة (كم/س)','number'],['tempMax','تنبيه حرارة المحرك (°م)','number'],['oilMax','تنبيه حرارة الزيت (°م)','number'],['voltMin','تنبيه البطارية أقل من (فولت)','number'],['fuelMin','تنبيه الوقود أقل من (%)','number'],['voice','التنبيه الصوتي (نطق)','checkbox'],['lock','قفل التعديل أثناء القيادة','checkbox']];
-$('#sform').innerHTML=FORM.map(([k,l,t])=>`<label class="s">${l}<input data-s="${k}" type="${t}" ${t==='checkbox'?(S[k]?'checked':''):`value="${S[k]}"`}></label>`).join('');
-$$('[data-s]').forEach(i=>i.onchange=()=>{if(locked()){i.value=S[i.dataset.s];if(i.type==='checkbox')i.checked=!!S[i.dataset.s];return}const k=i.dataset.s;S[k]=i.type==='checkbox'?(i.checked?1:0):i.type==='number'?+i.value:i.value;save();$('#carName').textContent='🚗 '+S.car;render()});
-$('#carName').textContent='🚗 '+S.car;
-
-/* ---------- التنقل والوقت ---------- */
-$$('nav button').forEach(b=>b.onclick=()=>{$$('nav button').forEach(x=>x.classList.toggle('on',x===b));$$('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+b.dataset.v));if(b.dataset.v==='prayer')renderPrayer();if(b.dataset.v==='rem')renderRems()});
-function tick(){const n=new Date();$('#clock').textContent=n.toLocaleTimeString('ar-AE-u-nu-latn',{hour:'2-digit',minute:'2-digit',hour12:false});
-  $('#gdate').textContent=n.toLocaleDateString('ar-AE-u-nu-latn',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
-  try{$('#hdate').textContent=n.toLocaleDateString('ar-SA-u-ca-islamic-umalqura-nu-latn',{day:'numeric',month:'long',year:'numeric'})}catch(e){}
-  prayerTick()}
-setInterval(tick,1000);tick();
-
-/* ---------- موسيقى محلية ---------- */
-let pl=[],pi=0;$('#mf').onchange=e=>{pl=[...e.target.files];pi=0;if(pl.length){$('#au').src=URL.createObjectURL(pl[0]);$('#au').play().catch(()=>{})}};
-$('#au').onended=()=>{if(pl.length){pi=(pi+1)%pl.length;$('#au').src=URL.createObjectURL(pl[pi]);$('#au').play().catch(()=>{})}};
-
-/* ---------- ملء الشاشة وإبقاء الشاشة شغالة ---------- */
-$('#fs').onclick=()=>{const e=document.documentElement;document.fullscreenElement?document.exitFullscreen():(e.requestFullscreen&&e.requestFullscreen())};
-let wl;async function keepAwake(){try{wl=await navigator.wakeLock.request('screen')}catch(e){}}
-document.addEventListener('click',()=>{keepAwake();beep(0)},{once:true});
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')keepAwake()});
-
-renderDests();renderRems();renderPrayer();render();startGPS();
-if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
-</script>
+<script src="app1.js"></script>
+<script src="app2.js"></script>
+<script src="app3.js"></script>
 </body>
 </html>
